@@ -1,0 +1,14 @@
+.scope-contact{margin:1rem 0;padding:clamp(.65rem,3vw,1.15rem);border-radius:.7rem;background:#1d252a;color:#fff4e3;border:1px solid #6f7a7b}
+.scope-contact h4{margin:0;color:#ffe1a6}
+.scope-contact .scope-contact-claim{background:#eee3cf;color:#21272a;padding:.52rem .65rem;border-radius:.32rem;margin:.5rem 0 .7rem}
+.scope-contact-wall{display:grid;grid-template-columns:2fr minmax(0,1.08fr);align-items:stretch;gap:clamp(.3rem,2vw,.65rem)}
+.scope-contact-frame,.scope-contact-out{min-width:0;padding:clamp(.25rem,1.5vw,.55rem);border-radius:.35rem}
+.scope-contact-frame{border:2px solid #f3c477;background:#31312c}
+.scope-contact-out{border:1px dashed #9ba5a2}
+.scope-contact-label{display:block;color:#ffdfaa;font-size:.81rem;line-height:1.55;margin-bottom:.3rem}
+.scope-contact-out .scope-contact-label{color:#d9e0db}
+.scope-contact-prints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem}
+.scope-contact-print{display:flex;flex-direction:column;min-width:0;max-width:9rem;background:#f2e7d2;color:#232a2c;padding:.2rem;text-align:center;border-radius:.15rem;font-size:.81rem;line-height:1.5}
+.scope-contact-print svg{display:block;width:100%;height:auto;border-radius:.1rem}
+.scope-contact figcaption{color:#f1e8da;margin-block-start:.6rem;font-size:.94rem;line-height:1.9}
+@media print{.scope-contact,.scope-contact-frame,.scope-contact-out{background:#fff;color:#111}.scope-contact h4,.scope-contact-label,.scope-contact-out .scope-contact-label,.scope-contact figcaption{color:#111}.scope-contact-frame{border-color:#111}}
