@@ -12,6 +12,8 @@
 <script src="season-one.js?v=1" defer></script>
 <link rel="stylesheet" href="visual-models.css?v=1">
 <script src="visual-models.js?v=1" defer></script>
+<link rel="stylesheet" href="scope-extension.css?v=1">
+<script src="scope-extension.js?v=1" defer></script>
 <link rel="stylesheet" href="book-reading.css?v=1">
 <script src="book-reading.js?v=1" defer></script>
 </head>
@@ -91,6 +93,7 @@
   <p class="step">مرور تصویری · پایان بخش اول</p>
   <h3 id="scope-model-title">جمله درباره‌ی کدام اجراهاست؟</h3>
   <p>دامنه یعنی جمعی که ادعا درباره‌ی آن است. در این تابلو، قاب پررنگ نشان می‌دهد کدام اجراها در دامنه‌اند. «رایگان‌اند» ویژگی‌ای است که به همه‌ی اجراهای داخل قاب نسبت می‌دهیم.</p>
+  <h4>۱. اول فقط روزِ اجرا را عوض کن</h4>
   <div class="scope-board">
    <fieldset class="model-controls" data-scope-controls hidden><legend>دامنه‌ی ادعا</legend>
     <div class="model-buttons"><button type="button" data-scope="all" aria-pressed="false">همه‌ی اجراها</button><button type="button" data-scope="fri" aria-pressed="true">اجراهای جمعه</button><button type="button" data-scope="sat" aria-pressed="false">اجراهای شنبه</button></div>
@@ -102,7 +105,39 @@
    </div>
    <p class="model-result" id="scope-result" role="status">هنوز معلوم نیست. اجرای پولی شنبه بیرون دامنه است و قیمت یکی از اجراهای جمعه را نمی‌دانیم.</p>
   </div>
-  <p class="handoff">این گزاره در واقعیت یا درست است یا نادرست؛ چیزی که ممکن است نامعلوم بماند، پاسخِ ماست. در بخش بعد می‌بینیم وقتی دو گزاره را کنار هم می‌گذاریم، چه چیز تعیین می‌کند ترکیبشان درست است یا نه.</p>
+  <p class="handoff">نامعلوم بودنِ قیمت یعنی هنوز نمی‌دانیم ادعا درست است یا نه؛ به معنی نادرست بودنِ ادعا نیست.</p>
+  <div class="scope-extension">
+   <h4>۲. وقتی ادعا دو قید دارد</h4>
+   <div class="scope-claim"><small>ادعای تازه</small><strong>همه‌ی اجراهای <em>جمعه</em> در <em>تالار اصلی</em> رایگان‌اند.</strong></div>
+   <p>در این برنامه‌ی تازه هنوز به قیمت‌ها کاری نداریم. خانه‌هایی را انتخاب کن که اجراهای داخل دامنه را نشان می‌دهند. یک اجرا باید هم جمعه باشد و هم در تالار اصلی.</p>
+   <div id="scope-grid-game" hidden>
+    <div class="scope-grid-table" role="group" aria-label="برنامه‌ی اجراها بر اساس روز و تالار">
+     <span></span><strong>تالار اصلی</strong><strong>تالار کوچک</strong>
+     <strong>جمعه</strong><button type="button" data-cell="fm" aria-pressed="false" aria-label="جمعه، تالار اصلی: دو اجرا">۲ اجرا</button><button type="button" data-cell="fs" aria-pressed="false" aria-label="جمعه، تالار کوچک: یک اجرا">۱ اجرا</button>
+     <strong>شنبه</strong><button type="button" data-cell="sm" aria-pressed="false" aria-label="شنبه، تالار اصلی: یک اجرا">۱ اجرا</button><button type="button" data-cell="ss" aria-pressed="false" aria-label="شنبه، تالار کوچک: یک اجرا">۱ اجرا</button>
+    </div>
+    <div class="scope-controls"><button type="button" class="model-action" id="scope-check-cells">بررسی دامنه</button></div>
+    <p class="model-result" id="scope-cells-result" role="status">هنوز دامنه‌ای انتخاب نکرده‌ای.</p>
+   </div>
+   <noscript><p>خانه‌ی درست جایی است که ردیف «جمعه» و ستون «تالار اصلی» به هم می‌رسند. دو اجرای آن خانه داخل دامنه‌اند.</p></noscript>
+  </div>
+  <div class="scope-extension">
+   <h4>۳. حالا کدام بلیت ادعا را رد می‌کند؟</h4>
+   <p>قیمت چند بلیت معلوم است، اما برای یکی هنوز قیمت ثبت نشده. اگر مثال نقضی می‌بینی، همان بلیت را انتخاب کن؛ اگر نه، بگو با اطلاعات فعلی چه وضعی داریم.</p>
+   <div id="scope-ticket-game" hidden>
+    <div class="scope-tickets" role="group" aria-label="بلیت‌هایی که می‌توانی به‌عنوان مثال نقض بررسی کنی">
+     <button type="button" data-ticket="main-free" aria-pressed="false"><span>جمعه · تالار اصلی</span><strong>۱۸:۰۰ · رایگان</strong></button>
+     <button type="button" data-ticket="main-late" aria-pressed="false"><span>جمعه · تالار اصلی</span><strong id="scope-ticket-price">۲۰:۰۰ · قیمت نامعلوم</strong></button>
+     <button type="button" data-ticket="small" aria-pressed="false"><span>جمعه · تالار کوچک</span><strong>۱۹:۰۰ · بلیت پولی</strong></button>
+     <button type="button" data-ticket="sat" aria-pressed="false"><span>شنبه · تالار اصلی</span><strong>۱۷:۰۰ · بلیت پولی</strong></button>
+    </div>
+    <div class="scope-controls"><button type="button" id="scope-ticket-none">هنوز مثال نقضی نداریم</button><button type="button" class="model-action" id="scope-ticket-reveal" hidden>قیمت بلیت ۲۰:۰۰ را ببین</button></div>
+    <p class="model-result" id="scope-tickets-result" role="status">یک بلیت را بررسی کن یا بگو هنوز مثال نقضی نداری.</p>
+   </div>
+   <noscript><p>دو بلیت پولی بیرون دامنه‌اند. بلیت ۲۰:۰۰ جمعه داخل دامنه است، اما تا قیمتش را ندانیم مثال نقض نیست. اگر معلوم شود پولی است، همین یک مورد ادعا را رد می‌کند.</p></noscript>
+   <p class="handoff"><strong>قاعده‌ی آخر:</strong> برای رد «همه»، یک موردِ خلاف در همان دامنه کافی است. این نتیجه با «هیچ‌کدام رایگان نیستند» فرق دارد.</p>
+  </div>
+  <p class="handoff">در بخش بعد می‌بینیم وقتی دو گزاره را کنار هم می‌گذاریم، چه چیز تعیین می‌کند ترکیبشان درست است یا نه.</p>
  </article>
 </section>
 
