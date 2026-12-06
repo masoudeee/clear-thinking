@@ -1,0 +1,47 @@
+.logic-model [hidden]{display:none!important}
+.logic-model{--gold:#ffdf91;--light:#fff1cf;--teal:#bff4ec;--plum:#292544;scroll-margin-block-start:1rem}
+.logic-model h3{font-size:clamp(1.48rem,5vw,2.1rem);line-height:1.45}
+.logic-model h4{margin:.05em 0 .45em}
+.logic-model small{display:block;font-size:.875rem;line-height:1.55;font-weight:700}
+.logic-board,.scope-board{margin-block:1rem;padding:clamp(.8rem,3vw,1.35rem);border:1px solid #5f5c7d;border-radius:.9rem;background:#231f38;color:#fcf1e4}
+.scope-board{background:#192d35;border-color:#53675d}
+.logic-board.inference{background:#201c2b;border-color:#634933}
+.model-controls{padding:0;margin:0 0 .8rem;min-inline-size:0;border:0}
+.model-controls legend{font-weight:700;font-size:.9rem;color:var(--gold);margin-block-end:.35rem}
+.model-buttons{display:flex;flex-wrap:wrap;gap:.45rem}
+.logic-model button{font:inherit;line-height:1.55;min-height:44px;cursor:pointer}
+.model-buttons button,.model-action,.atomic-toggle{border:1px solid #9096a8;background:#282c43;color:#fff4e9;border-radius:.55rem;padding:.45rem .65rem}
+.model-buttons button[aria-pressed="true"],.model-action{background:var(--gold);color:#241b2a;border-color:var(--gold);font-weight:700}
+.logic-model button:focus-visible{outline:2px solid #ecb5ff;outline-offset:3px}
+.scope-claim,.composite,.premises>div:not(.inference-line){border:1px solid #8e815c;border-radius:.55rem;background:var(--light);color:#291f28;padding:.6rem .75rem}
+.scope-claim small,.composite small,.premises small{color:#665034}
+.scope-grid,.atomic-grid,.comic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin-block:.6rem}
+.scope-day,.atomic-grid>div{border:2px dashed #7f8e98;border-radius:.55rem;padding:.55rem .65rem;background:#20313a}
+.scope-day.in-scope{border-style:solid;border-color:var(--gold);background:#33372b}
+.scope-label{display:block;font-size:.875rem;color:#eeeee3}
+.in-scope .scope-label{color:var(--gold);font-weight:700}
+.scope-day ul{padding:0;list-style:none;margin:.55rem 0 0}
+.scope-day li{border-block-start:1px solid #818b79;padding-block:.3rem;line-height:1.55}
+.scope-day li strong{display:block}
+.atomic-grid>div{border:1px solid #817c9c;background:var(--plum)}
+.atomic-grid small{color:#e1c4f6;margin-block-end:.3rem}
+.atomic-toggle{display:block;margin-block-start:.45rem;min-width:5rem}
+.atomic-toggle[aria-pressed="true"]{color:#132126;background:var(--teal);border-color:var(--teal)}
+.atomic-toggle[aria-pressed="false"]{color:#331827;background:#ffd2d4;border-color:#ffd2d4}
+.composite{border-inline-start:.35rem solid #a34a55}
+.composite[data-state="yes"]{border-inline-start-color:#27746d}
+.composite p{margin-block:.35rem 0}
+.premises{display:grid;gap:.35rem;margin-block:.75rem}
+.premises>div.conclusion{background:#fce0d4}
+.inference-line{display:flex;align-items:center;gap:.4rem;color:var(--gold);font-weight:700}
+.inference-line::before,.inference-line::after{content:"";flex:1;border-top:2px solid #dfb86c}
+.comic-frame{padding:0;display:grid;align-content:start;text-align:start;border:2px solid transparent;border-radius:.5rem;overflow:hidden;background:#e8def1;color:#242133}
+.comic-frame[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px #ad5b42}
+.comic-art{display:block;color:#ecd1f3;background:repeating-linear-gradient(154deg,#493960 0 3px,#34294b 3px 8px);line-height:0}
+.comic-art svg{display:block;width:100%;height:auto;max-height:90px}
+.frame-caption{padding:.5rem;font-size:.93rem;line-height:1.6}
+.model-result{border-inline-start:.3rem solid #9faabe;background:#282c43;border-radius:.4rem;padding:.6rem .7rem;margin-block:.7rem;line-height:1.75}
+.model-result[data-state="counter"],.model-result[data-state="yes"]{border-color:#72e0ce;background:#20423f;color:#f5fff7}
+.model-result[data-state="question"]{border-color:var(--gold);background:#3f3229;color:#fff1df}
+@media(max-width:25rem){.logic-model .model-buttons{gap:.35rem}.logic-model .model-buttons button{padding-inline:.5rem}.frame-caption{font-size:.875rem}}
+@media print{.scope-board,.logic-board,.scope-day,.atomic-grid>div,.model-result,.comic-frame{background:#fff;color:#111}.logic-model small,.scope-label,.inference-line,.model-controls legend{color:#333}}

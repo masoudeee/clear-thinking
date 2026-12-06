@@ -1,0 +1,40 @@
+#agar{--base:#132024;--panel:#1b292e;--paper:#f0e3c9;--orange:#ffd264;--mint:#c5f3d9;--line:#4b6063;background:var(--base)}
+#agar .top a{color:var(--paper)}
+.cinema-hero{position:relative;overflow:hidden;padding:.85rem .8rem 1rem;margin:.5rem 0 .7rem;border:1px solid #6b694e;border-radius:.28rem;background:repeating-linear-gradient(0deg,#172327 0 7px,#202d30 8px,#172327 9px)}
+.cinema-hero h1{font-size:clamp(2rem,10vw,3rem);position:relative;z-index:1;letter-spacing:-.02em}
+.cinema-hero .clock{position:relative;display:block;font:900 clamp(2.7rem,15vw,4.7rem)/.97 var(--font);color:var(--orange);letter-spacing:-.025em;margin:.45rem 0 .7rem;z-index:1;width:max-content}
+.cinema-hero p{position:relative;z-index:1}
+.projector{position:absolute;inset:auto auto -.9rem -.6rem;width:64%;height:auto;opacity:.76;pointer-events:none}
+.cinema-ticket{background:#f1dfab;color:#24271f;border-inline-start:5px solid #f3a342;padding:.48rem .58rem;margin:.57rem 0;font-weight:850;font-size:.95rem;line-height:1.55;border-radius:.24rem}
+.switchboard{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin:.55rem 0 .45rem}
+.cinema-switch{min-height:78px;border:1px solid #6e7c76;border-radius:.35rem;background:#1a2a2d;color:#eee2c9;display:grid;align-content:center;justify-items:start;gap:.14rem;padding:.38rem .48rem;text-align:right;font-size:.89rem;line-height:1.4;width:100%}
+.cinema-switch[aria-pressed=true]{background:#253832;border-color:#94baa6}.cinema-switch strong{font-size:.98rem;color:#ffe099}
+.cinema-switch .lamp{display:inline-block;width:.66rem;height:.66rem;border:1px solid #d5bd85;border-radius:50%;margin-inline-end:.28rem;vertical-align:baseline}
+.cinema-switch[aria-pressed=true] .lamp{background:#b4edc5;border-color:#b4edc5;box-shadow:0 0 7px #b4edc560}
+.preview-screen{position:relative;display:grid;place-items:center;min-height:69px;isolation:isolate;border:2px solid #596860;border-radius:.26rem;overflow:hidden;background:repeating-linear-gradient(0deg,#283634 0px,#283634 7px,#31433a 8px,#283634 9px)}
+.preview-screen::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(125deg,#80948233,transparent 58%)}
+.screen-caption{margin-top:20px;padding:0 .22rem;color:#fff4d6;background:#0b141a;font-size:.84rem;font-weight:850;animation:flash-in .22s steps(2) both}
+.screen-caption.absent{color:#d5c7ad;background:transparent}
+.cases{display:grid;grid-template-columns:repeat(4,1fr);gap:.25rem;margin:.52rem 0}
+.case-cell{background:#1b292d;border:1px solid #52666a;border-radius:.27rem;min-height:44px;font-weight:800;font-size:.85rem;line-height:1.28;padding:.17rem .05rem}
+.case-cell[aria-pressed=true]{border:2px solid #ffd264}
+.case-cell .case-symbol{display:block;color:#a8e7c9}.case-cell[data-broken=true] .case-symbol{color:#ffc7a6}
+.readiness{color:#d7cdb8;font-size:.86rem}
+.answer-row{display:grid;grid-template-columns:1fr 1fr;gap:.38rem;margin:.4rem 0}
+#agar .answer-row .select{border-color:#788985}
+#agar .feedback{margin:.36rem 0;padding:.36rem .48rem}
+#agar .action{margin-top:.52rem}
+#agar .action:disabled{background:#354347;color:#e0d6bb;border:1px solid #627277;cursor:default}
+.agar-ruler{font-weight:850;font-size:.87rem;color:#e0c58d;margin:.48rem 0 .2rem}
+@keyframes flash-in{from{opacity:.15;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:350px){.cinema-switch{padding:.32rem;font-size:.81rem}.cinema-switch strong{font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){.screen-caption{animation:none}}
+
+.primer-choices,.operator-tabs,.clause-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem;margin:.5rem 0}
+.operator-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.operator-example{min-height:6.5rem}
+.operator-example p,.term p{margin-top:.22rem}
+.clause-pair p{border:1px solid #81958c;border-radius:.28rem;background:#253731;padding:.43rem .52rem;line-height:1.55}
+.clause-pair p+p{background:#332c21;border-color:#967b4b}
+.clause-pair small{display:block;color:#ffdc91;font-weight:800;font-size:.84rem;margin-bottom:.1rem}
+.clause-pair strong{font-size:.97rem}
